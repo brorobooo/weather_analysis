@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% block title %}管理员后台{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- 管理员侧边导航栏 -->
+        <nav class="col-md-2 d-none d-md-block bg-light sidebar">
+            <div class="position-sticky pt-3">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#users" data-bs-toggle="tab">
+                            用户管理
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#history" data-bs-toggle="tab">
+                            历史天气管理
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-danger" href="{{ url_for('admin.logout') }}">
+                            退出后台
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- 主体内容区域 -->
+        <main class="col-md-10 ms-sm-auto col-lg-10 px-md-4">
+            <div class="tab-content pt-4">
+
+                <!-- 用户管理模块 -->
+                <div class="tab-pane fade show active" id="users">
+                    <h2>用户管理</h2>
+                    <form class="row g-2 mb-3" method="post" action="{{ url_for('admin.add_user') }}">
+                        <div class="col"><input type="text" name="username" class="form-control" placeholder="用户名"
+                                                required></div>
+                        <div class="col"><input type="email" name="email" class="form-control" placeholder="邮箱"
+                                                required></div>
+                        <div class="col"><input type="password" name="password" class="form-control" placeholder="密码"
+                                                required></div>
+                        <div class="col"><select name="role" class="form-select">
+                            <option value="user">普通用户</option>
+                            <option value="admin">管理员</option>
+                        </select></div>
+                        <div class="col">
+                            <button class="btn btn-success" type="submit">➕ 添加用户</button>
+                        </div>
+                    </form>
+
+                    <table class="table table-bordered">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>用户名</th>
+                            <th>邮箱</th>
+                            <th>角色</th>
+                            <th>操作</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for user in users.items %}
+                        <tr>
+                            <form method="post" action="{{ url_for('admin.edit_user_inline', user_id=user.id) }}">
+                                <td>{{ user.id }}</td>
+                                <td><input type="text" name="username" class="form-control" value="{{ user.username }}"
+                                           readonly onclick="this.removeAttribute('readonly')"></td>
+                                <td><input type="email" name="email" class="form-control" value="{{ user.email }}"
+                                           readonly onclick="this.removeAttribute('readonly')"></td>
+                                <td>{{ user.role }}</td>
+                                <td>
+                                    <button type="submit" class="btn btn-sm btn-warning">保存</button>
+                                    <button type="button" class="btn btn-sm btn-danger"
+                                            onclick="confirmDelete({{ user.id }})">删除
+                                    </button>
+                                </td>
+                            </form>
+                        </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+
+                    <form id="deleteForm" method="post"></form>
+                    <script>
+                        function confirmDelete(userId) {
+                            if (confirm("确认删除该用户？")) {
+                                const form = document.getElementById('deleteForm');
+                                form.action = "/admin/delete_user/" + userId;
+                                form.submit();
+                            }
+                        }
+                    </script>
+                </div>
+
+                <!-- 历史天气数据模块 -->
+                <div class="tab-pane fade" id="history">
+                    <h2>历史天气管理</h2>
+                    <form class="row g-2 mb-3" method="post" action="{{ url_for('admin.add_history_weather') }}">
+                        <div class="col"><input type="text" name="city" class="form-control" placeholder="城市"
+                                                required></div>
+                        <div class="col"><input type="date" name="date" class="form-control" required></div>
+                        <div class="col"><input type="number" name="max_temp" class="form-control"
+                                                placeholder="最高温度" required></div>
+                        <div class="col"><input type="number" name="min_temp" class="form-control"
+                                                placeholder="最低温度" required></div>
+                        <div class="col"><input type="text" name="weather" class="form-control" placeholder="天气"
+                                                required></div>
+                        <div class="col"><input type="text" name="wind" class="form-control" placeholder="风向"
+                                                required></div>
+                        <div class="col">
+                            <button class="btn btn-success" type="submit">➕ 添加记录</button>
+                        </div>
+                    </form>
+
+                    <table class="table table-bordered">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>城市</th>
+                            <th>日期</th>
+                            <th>最高温度</th>
+                            <th>最低温度</th>
+                            <th>天气</th>
+                            <th>风向</th>
+                            <th>操作</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for weather in history.items %}
+                        <tr>
+                            <form method="post"
+                                  action="{{ url_for('admin.edit_history_weather', weather_id=weather.id) }}">
+                                <td>{{ weather.id }}</td>
+                                <td><input name="city" class="form-control" value="{{ weather.city }}" readonly
+                                           onclick="this.removeAttribute('readonly')"></td>
+                                <td><input name="date" class="form-control" value="{{ weather.date }}" readonly
+                                           onclick="this.removeAttribute('readonly')"></td>
+                                <td><input name="max_temp" class="form-control" value="{{ weather.max_temp }}" readonly
+                                           onclick="this.removeAttribute('readonly')"></td>
+                                <td><input name="min_temp" class="form-control" value="{{ weather.min_temp }}" readonly
+                                           onclick="this.removeAttribute('readonly')"></td>
+                                <td><input name="weather" class="form-control" value="{{ weather.weather }}" readonly
+                                           onclick="this.removeAttribute('readonly')"></td>
+                                <td><input name="wind" class="form-control" value="{{ weather.wind }}" readonly
+                                           onclick="this.removeAttribute('readonly')"></td>
+                                <td>
+                                    <button type="submit" class="btn btn-sm btn-warning">保存</button>
+                                    <button type="button" class="btn btn-sm btn-danger"
+                                            onclick="confirmDeleteWeather({{ weather.id }})">删除
+                                    </button>
+                                </td>
+                            </form>
+                        </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                    <!-- 历史天气分页 -->
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <div>
+                            <a class="btn btn-sm btn-outline-secondary {% if not history.has_prev %}disabled{% endif %}"
+                               href="{{ url_for('admin.dashboard', user_page=users.page, history_page=1) }}#history">首页</a>
+                            <a class="btn btn-sm btn-outline-secondary {% if not history.has_prev %}disabled{% endif %}"
+                               href="{{ url_for('admin.dashboard', user_page=users.page, history_page=history.prev_num) }}#history">上一页</a>
+                            <a class="btn btn-sm btn-outline-secondary {% if not history.has_next %}disabled{% endif %}"
+                               href="{{ url_for('admin.dashboard', user_page=users.page, history_page=history.next_num) }}#history">下一页</a>
+                            <a class="btn btn-sm btn-outline-secondary {% if history.page == history.pages %}disabled{% endif %}"
+                               href="{{ url_for('admin.dashboard', user_page=users.page, history_page=history.pages) }}#history">末页</a>
+                        </div>
+                        <div class="text-muted small">
+                            第 {{ history.page }} 页 / 共 {{ history.pages }} 页，共 {{ history.total }} 条记录
+                        </div>
+                        <form class="d-flex align-items-center" method="get" action="{{ url_for('admin.dashboard') }}"
+                              style="gap: 5px;">
+                            <input type="hidden" name="user_page" value="{{ users.page }}">
+                            <input type="number" min="1" max="{{ history.pages }}" name="history_page"
+                                   class="form-control form-control-sm" style="width: 70px;"
+                                   placeholder="跳转页">
+                            <button class="btn btn-sm btn-primary" type="submit">跳转</button>
+                        </form>
+                    </div>
+                    <form id="deleteWeatherForm" method="post"></form>
+                    <script>
+                        function confirmDeleteWeather(id) {
+                            if (confirm("确认删除该记录？")) {
+                                const form = document.getElementById('deleteWeatherForm');
+                                form.action = "/delete_history_weather/" + id;
+                                form.submit();
+                            }
+                        }
+                    </script>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    <script>
+document.addEventListener('DOMContentLoaded', function () {
+    const hash = window.location.hash;
+    if (hash) {
+        const tabLink = document.querySelector(`a.nav-link[href="${hash}"]`);
+        if (tabLink) {
+            new bootstrap.Tab(tabLink).show();
+        }
+    }
+});
+</script>
+
+    {% endblock %}

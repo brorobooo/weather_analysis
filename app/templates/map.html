@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}全国天气地图 - 天气分析系统{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0"><i class="wi wi-earthquake me-2"></i> 全国天气地图</h5>
+            <div class="d-flex gap-2">
+                <select class="form-select form-select-sm" id="dataType" style="width: 150px;">
+                    <option value="温度">温度分布</option>
+                    <option value="湿度">湿度分布</option>
+                    <option value="风力">风力分布</option>
+                    <option value="能见度">能见度分布</option>
+                </select>
+                <button id="refreshMapBtn" class="btn btn-sm btn-outline-light">
+                    <i class="bi bi-arrow-clockwise"></i> 刷新数据
+                </button>
+            </div>
+        </div>
+        <div class="card-body p-0" style="height: 700px;">
+            <div id="china-map" style="width: 100%; height: 100%;"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- 引入 Bootstrap Icons（用于图标） -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<!-- ECharts 依赖和中国地图数据 -->
+<script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/china.js"></script>
+
+<script>
+    let chart = null;
+
+    // 初始化地图图表
+    function initChart() {
+        chart = echarts.init(document.getElementById('china-map'));
+    }
+
+    // 加载地图数据并渲染
+    function loadMap() {
+        const type = document.getElementById('dataType').value;
+
+        fetch(`/map/api/map_data?type=${type}`)
+            .then(response => response.json())
+            .then(data => {
+                const mapData = Object.entries(data).map(([province, values]) => ({
+                    name: normalizeProvinceName(province),
+                    value: values[type]
+                }));
+
+                const option = {
+                    title: {
+                        text: `全国${type}分布图`,
+                        left: 'center',
+                        textStyle: { fontSize: 18 }
+                    },
+                    tooltip: {
+                        trigger: 'item',
+                        formatter: function(params) {
+                            if (!params.value) return `${params.name}: 暂无数据`;
+                            return `${params.name}: ${params.value}${getUnit(type)}`;
+                        }
+                    },
+                    visualMap: {
+                        min: Math.min(...mapData.map(d => d.value || 0)),
+                        max: Math.max(...mapData.map(d => d.value || 0)),
+                        text: ['高', '低'],
+                        calculable: true,
+                        left: 'left',
+                        bottom: 10,
+                        orient: 'horizontal',
+                        inRange: {
+                            color: getColorRange(type)
+                        }
+                    },
+                    series: [{
+                        name: type,
+                        type: 'map',
+                        map: 'china',
+                        roam: true,
+                        label: {
+                            show: true,
+                            fontSize: 10
+                        },
+                        emphasis: {
+                            label: {
+                                show: true,
+                                fontWeight: 'bold',
+                                fontSize: 12
+                            },
+                            itemStyle: {
+                                areaColor: '#2a333d'
+                            }
+                        },
+                        data: mapData
+                    }]
+                };
+
+                chart.setOption(option);
+            })
+            .catch(error => {
+                console.error('数据加载失败:', error);
+                alert('地图数据加载失败，请刷新页面或稍后重试。');
+            });
+    }
+
+    // 省份名标准化（防止数据不匹配）
+    function normalizeProvinceName(name) {
+        return name.replace(/省|市|自治区|特别行政区|壮族自治区|回族自治区|维吾尔自治区/g, '');
+    }
+
+    function getColorRange(type) {
+        switch(type) {
+            case '温度':
+                return ['#313695', '#4575b4', '#74add1', '#abd9e9', '#e0f3f8', '#ffffbf', '#fee090', '#fdae61', '#f46d43', '#d73027', '#a50026'];
+            case '湿度':
+                return ['#f7fbff', '#deebf7', '#c6dbef', '#9ecae1', '#6baed6', '#4292c6', '#2171b5', '#08519c', '#08306b'];
+            case '风力':
+                return ['#fff7ec', '#fee8c8', '#fdd49e', '#fdbb84', '#fc8d59', '#ef6548', '#d7301f', '#b30000', '#7f0000'];
+            case '能见度':
+                return ['#edf8e9', '#c7e9c0', '#a1d99b', '#74c476', '#41ab5d', '#238b45', '#006d2c', '#00441b'];
+            default:
+                return ['#ccc'];
+        }
+    }
+
+    function getUnit(type) {
+        return {
+            '温度': '°C',
+            '湿度': '%',
+            '风力': '级',
+            '能见度': 'km'
+        }[type] || '';
+    }
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', () => {
+        initChart();
+        loadMap();
+
+        document.getElementById('dataType').addEventListener('change', loadMap);
+        document.getElementById('refreshMapBtn').addEventListener('click', loadMap);
+    });
+</script>
+{% endblock %}

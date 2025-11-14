@@ -1,0 +1,592 @@
+/* common-dashboard.css - 通用数据大屏样式 */
+
+/* ===== 全局样式 ===== */
+:root {
+  /* 主题色彩 */
+  --primary-color: #1890ff;
+  --secondary-color: #0050b3;
+  --success-color: #52c41a;
+  --warning-color: #faad14;
+  --danger-color: #f5222d;
+  --dark-bg: #001529;
+  --panel-bg: rgba(13, 25, 36, 0.8);
+  --panel-border: rgba(24, 144, 255, 0.3);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.65);
+  --text-tertiary: rgba(255, 255, 255, 0.45);
+  --gradient-blue: linear-gradient(135deg, #1890ff 0%, #0050b3 100%);
+  --gradient-dark: linear-gradient(to right, #001529, #003a70);
+  --shadow-color: rgba(0, 21, 41, 0.5);
+  --glow-color: rgba(24, 144, 255, 0.5);
+
+  /* 其他颜色 */
+  --purple-color: #722ed1;
+  --cyan-color: #13c2c2;
+  --magenta-color: #eb2f96;
+  --orange-color: #fa8c16;
+  --gold-color: #faad14;
+
+  /* 尺寸 */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+}
+
+/* 数据大屏专用样式 - 覆盖全局样式 */
+body.dashboard-page {
+  background: var(--dark-bg);
+  background-image: url('https://img.alicdn.com/imgextra/i4/O1CN01cZLXNO1nVCwQKQXQo_!!6000000005093-2-tps-3840-2160.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--text-primary);
+  padding: 0;
+  margin: 0;
+  overflow-x: hidden;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* 隐藏原始导航栏和页脚 - 使用更高的优先级 */
+body.dashboard-page .navbar,
+body.dashboard-page footer {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  z-index: -1 !important;
+}
+
+/* 数据大屏顶部导航栏 */
+.dashboard-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px; /* 增加高度 */
+  background: rgba(0, 21, 41, 0.9); /* 增加不透明度 */
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 使左右两侧内容分开 */
+  padding: 0 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.dashboard-nav-brand {
+  display: flex;
+  align-items: center;
+  color: var(--text-primary);
+  font-size: 20px; /* 增大字体 */
+  font-weight: 600; /* 增加字重 */
+  text-decoration: none;
+  margin-right: 20px;
+  padding: 0 10px;
+  height: 100%;
+  border-right: 1px solid rgba(24, 144, 255, 0.2); /* 添加右边框 */
+}
+
+.dashboard-nav-brand i {
+  margin-right: 8px;
+  color: var(--primary-color);
+}
+
+.dashboard-nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.dashboard-nav-links {
+  display: flex;
+  gap: 10px; /* 减少间距，使得更紧凑 */
+  height: 100%;
+  align-items: center;
+}
+
+/* 用户信息区域样式 */
+.dashboard-nav-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.dashboard-nav-user .user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(24, 144, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-color);
+  font-size: 16px;
+  border: 1px solid var(--panel-border);
+}
+
+.dashboard-nav-user .user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-nav-user .username {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.dashboard-nav-user .user-role {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.dashboard-nav-user .logout-btn {
+  background: rgba(245, 34, 45, 0.1);
+  color: #f5222d;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dashboard-nav-user .logout-btn:hover {
+  background: rgba(245, 34, 45, 0.2);
+}
+
+.dashboard-nav-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 15px; /* 增大字体 */
+  padding: 8px 12px; /* 增加内边距 */
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  white-space: nowrap; /* 防止文字换行 */
+  display: flex;
+  align-items: center;
+  overflow: hidden; /* 防止文字溢出 */
+  max-height: 40px; /* 限制高度 */
+}
+
+.dashboard-nav-link:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dashboard-nav-link.active {
+  color: var(--text-primary);
+  background: rgba(24, 144, 255, 0.2);
+  font-weight: 500;
+  box-shadow: 0 0 0 1px rgba(24, 144, 255, 0.3);
+  position: relative;
+  overflow: hidden; /* 防止文字溢出 */
+}
+
+/* 移除下方的下划线伪元素 */
+.dashboard-nav-link.active::after {
+  display: none;
+}
+
+.dashboard-nav-link i {
+  margin-right: 6px;
+  font-size: 16px; /* 增大图标大小 */
+  color: var(--primary-color); /* 使图标颜色更突出 */
+}
+
+/* 主容器 */
+.dashboard-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 0; /* 移除内边距，让地图更大 */
+  padding-top: 60px; /* 只为顶部导航栏留出空间，增加为60px */
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden; /* 防止滚动条出现 */
+}
+
+/* ===== 面板样式 ===== */
+.dashboard-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--border-radius-md);
+  box-shadow: 0 0 20px var(--shadow-color);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  height: 100%;
+  margin-bottom: var(--spacing-md);
+}
+
+.dashboard-panel:hover {
+  box-shadow: 0 0 25px var(--glow-color);
+  transform: translateY(-3px);
+}
+
+.panel-header {
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--panel-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+}
+
+.panel-header h3 i {
+  margin-right: var(--spacing-sm);
+  color: var(--primary-color);
+}
+
+.panel-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.panel-body {
+  flex: 1;
+  padding: var(--spacing-md);
+  overflow: hidden;
+  position: relative;
+}
+
+/* 主地图面板特殊样式 */
+.main-map-panel {
+  flex: 1;
+  height: calc(100vh - 60px); /* 减少顶部空间，让地图更大 */
+  margin: 0;
+}
+
+.main-map-panel .panel-body {
+  padding: 0; /* 移除内边距，让地图占据更多空间 */
+  height: calc(100% - 50px); /* 减去面板头部的高度 */
+}
+
+/* 地图容器样式 */
+#china-map {
+  width: 100%;
+  height: 100%;
+  min-height: 500px; /* 确保最小高度 */
+}
+
+/* ===== 按钮样式 ===== */
+.btn {
+  border-radius: var(--border-radius-sm);
+  font-size: 14px;
+  padding: 6px 12px;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--secondary-color);
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 10px var(--glow-color);
+}
+
+.btn-outline-light {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--text-primary);
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--text-primary);
+}
+
+.btn-outline-secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-secondary);
+}
+
+.btn-outline-secondary:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--text-secondary);
+}
+
+/* ===== 图表容器样式 ===== */
+.chart-container {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+}
+
+/* 调整 Pyecharts 图表在数据大屏中的显示 */
+.chart-container iframe {
+  background-color: transparent !important;
+  border: none !important;
+}
+
+/* 调整图表文字颜色 */
+.dashboard-panel .chart-container text {
+  fill: #fff !important;
+}
+
+/* 调整图表背景 */
+.dashboard-panel .chart-container canvas {
+  background-color: transparent !important;
+}
+
+/* ===== 天气预报页面特定样式 ===== */
+
+/* 搜索输入框样式 */
+.dashboard-input {
+  background: rgba(0, 21, 41, 0.3);
+  border: 1px solid var(--panel-border);
+  color: var(--text-primary);
+  padding: 10px 15px;
+  border-radius: var(--border-radius-sm);
+  transition: all 0.3s ease;
+}
+
+.dashboard-input:focus {
+  background: rgba(0, 21, 41, 0.5);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+  outline: none;
+}
+
+.dashboard-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* 天气统计卡片样式 */
+.weather-stat-card {
+  background: rgba(0, 21, 41, 0.4);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--border-radius-md);
+  padding: 20px;
+  text-align: center;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.weather-stat-card:hover {
+  background: rgba(24, 144, 255, 0.1);
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.weather-stat-icon {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: var(--primary-color);
+}
+
+.weather-stat-value {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--text-primary);
+}
+
+.weather-stat-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* 表格样式调整 */
+.table-dark {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: var(--panel-border);
+}
+
+.table-dark th {
+  background-color: rgba(0, 21, 41, 0.5);
+  border-color: var(--panel-border);
+  color: var(--primary-color);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+}
+
+.table-dark td {
+  border-color: rgba(255, 255, 255, 0.1);
+  vertical-align: middle;
+}
+
+.table-dark.table-hover tbody tr:hover {
+  background-color: rgba(24, 144, 255, 0.1);
+  color: var(--text-primary);
+}
+
+/* 城市标题样式 */
+.city-header {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--panel-border);
+  margin-bottom: 20px;
+}
+
+.city-header h4 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.city-header i {
+  color: var(--primary-color);
+}
+
+/* 无数据提示样式 */
+.no-data-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.no-data-message i {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  color: var(--primary-color);
+  opacity: 0.7;
+}
+
+.no-data-message p {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* ===== 下拉菜单样式 ===== */
+.dashboard-select {
+  background: rgba(0, 21, 41, 0.5);
+  border: 1px solid var(--panel-border);
+  color: var(--text-primary);
+  padding: 8px 12px;
+  border-radius: var(--border-radius-sm);
+  font-size: 14px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px;
+  padding-right: 30px;
+  transition: all 0.3s ease;
+}
+
+.dashboard-select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+.dashboard-select option {
+  background-color: var(--dark-bg);
+  color: var(--text-primary);
+}
+
+/* ===== 动画效果 ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 应用动画 */
+.dashboard-panel {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* Toast 消息样式 */
+.dashboard-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(0, 21, 41, 0.9);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: var(--border-radius-md);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  border-left: 4px solid var(--primary-color);
+  animation: slideIn 0.3s ease forwards;
+  transition: all 0.3s ease;
+}
+
+.dashboard-toast i {
+  margin-right: 8px;
+  color: var(--primary-color);
+}
+
+.dashboard-toast.hide {
+  opacity: 0;
+  transform: translateX(30px);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .dashboard-nav-links {
+    display: none;
+  }
+
+  .dashboard-nav-brand {
+    margin-right: 0;
+  }
+
+  .dashboard-container {
+    padding: var(--spacing-sm);
+    padding-top: calc(50px + var(--spacing-sm));
+  }
+}

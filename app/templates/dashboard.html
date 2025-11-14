@@ -1,0 +1,896 @@
+<!-- app/templates/dashboard.html -->
+{% extends "base.html" %}
+
+{% block title %}数据大屏 - 天气分析系统{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common-dashboard.css') }}">
+{% endblock %}
+{% block content %}
+<!-- 右上角关闭按钮 -->
+<a href="{{ url_for('main.index') }}" class="close-dashboard-btn" title="返回首页">×</a>
+
+<!-- 数据大屏容器 -->
+<div class="dashboard-container">
+    <!-- 顶部标题区 -->
+    <div class="dashboard-header">
+        <div class="dashboard-title">
+            <h1>全国天气实时监测大屏</h1>
+            <div class="dashboard-time" id="dashboard-time"></div>
+        </div>
+    </div>
+
+    <!-- 主体内容区 -->
+    <div class="dashboard-content">
+        <!-- 左侧区域 -->
+        <div class="dashboard-left">
+            <!-- 天气分布图表 -->
+            <div class="dashboard-panel">
+                <div class="panel-header">
+                    <h3><i class="bi bi-pie-chart"></i> 天气类型分布</h3>
+                </div>
+                <div class="panel-body">
+                    <div id="weather-distribution" style="height: 300px;"></div>
+                </div>
+            </div>
+
+
+            <!-- 城市温度自动轮播图 -->
+            <div class="dashboard-panel">
+                <div class="panel-header">
+                    <h3><i class="bi bi-bar-chart-steps"></i> 城市温度自动轮播</h3>
+                </div>
+                <div class="panel-body">
+                    <div id="auto-scroll-bar" style="height: 300px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 中间区域 -->
+        <div class="dashboard-center">
+            <!-- 地图容器 -->
+            <div class="dashboard-panel main-map-panel">
+                <div class="panel-header">
+                    <h3><i class="bi bi-globe"></i> 全国实时温度分布图</h3>
+                </div>
+                <div class="panel-body">
+                    <div id="map-chart" style="height: 650px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧区域 -->
+        <div class="dashboard-right">
+            <!-- 数据概览卡片 -->
+            <div class="dashboard-panel">
+                <div class="panel-header">
+                    <h3><i class="bi bi-info-circle-fill"></i> 实时数据概览</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="data-cards">
+                        <div class="data-card">
+                            <div class="data-card-icon temp-icon">
+                                <i class="bi bi-thermometer-half"></i>
+                            </div>
+                            <div class="data-card-info">
+                                <div class="data-card-title">平均温度</div>
+                                <div class="data-card-value">{{ avg_temp }}°C</div>
+                                <div class="data-card-trend">
+                                    {% if temp_change > 0 %}
+                                    <span class="trend-up">↑ {{ temp_change|abs|round(1) }}°C</span>
+                                    {% elif temp_change < 0 %}
+                                    <span class="trend-down">↓ {{ temp_change|abs|round(1) }}°C</span>
+                                    {% else %}
+                                    <span class="trend-flat">持平</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="data-card">
+                            <div class="data-card-icon humidity-icon">
+                                <i class="bi bi-droplet-fill"></i>
+                            </div>
+                            <div class="data-card-info">
+                                <div class="data-card-title">平均湿度</div>
+                                <div class="data-card-value">{{ avg_humidity }}%</div>
+                            </div>
+                        </div>
+
+                        <div class="data-card">
+                            <div class="data-card-icon wind-icon">
+                                <i class="bi bi-wind"></i>
+                            </div>
+                            <div class="data-card-info">
+                                <div class="data-card-title">平均风力</div>
+                                <div class="data-card-value">{{ avg_wind }}级</div>
+                            </div>
+                        </div>
+
+                        <div class="data-card">
+                            <div class="data-card-icon visibility-icon">
+                                <i class="bi bi-eye-fill"></i>
+                            </div>
+                            <div class="data-card-info">
+                                <div class="data-card-title">平均能见度</div>
+                                <div class="data-card-value">{{ avg_visibility }}km</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-panel">
+                <div class="panel-header">
+                    <h3><i class="bi bi-bounding-box-circles"></i> 温度 - 湿度 - 风力气泡图</h3>
+                </div>
+                <div class="panel-body">
+                    <div id="bubble-chart" style="height: 360px;"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/dist/echarts.min.js"></script>
+<!-- 确保加载中国地图数据 -->
+<script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/china.js"></script>
+<script>
+const provinceWeatherData = {{ province_weather_json | safe }};
+
+    async function fetchWeatherData() {
+        return provinceWeatherData;
+    }
+</script>
+<script>
+    // 添加数据大屏特殊类
+    document.body.classList.add('dashboard-page');
+
+    // 实时更新时间
+    function updateDashboardTime() {
+        const now = new Date();
+        const options = {
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+        };
+        document.getElementById('dashboard-time').textContent = now.toLocaleString('zh-CN', options);
+    }
+
+    // 初始化时间显示
+    updateDashboardTime();
+
+    // 每秒更新时间
+    setInterval(updateDashboardTime, 1000);
+
+    // 在标题下方显示当前日期和时间
+    function updateTitle() {
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('zh-CN', {
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        });
+        const timeStr = now.toLocaleTimeString('zh-CN', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+        });
+
+        // 在标题下方显示日期和时间
+        document.querySelector('.dashboard-title h1').innerHTML = '全国天气实时监测大屏<br><small style="font-size: 16px; font-weight: normal; opacity: 0.8;">' + dateStr + ' ' + timeStr + '</small>';
+    }
+
+    // 初始化标题时间
+    updateTitle();
+
+    // 每秒更新标题时间
+    setInterval(updateTitle, 1000);
+
+    // 处理极端天气预警刷新
+    $('#refreshWarnings').click(function () {
+        // 添加加载动画
+        $(this).html('<i class="bi bi-arrow-repeat"></i> 加载中...');
+        $(this).prop('disabled', true);
+
+        // 模拟异步加载
+        setTimeout(function () {
+            // 随机生成新的预警数据
+            const warningTypes = [
+                {level: 'red', icon: 'cloud-lightning-rain-fill', title: '暴雨红色预警'},
+                {level: 'orange', icon: 'thermometer-high', title: '高温橙色预警'},
+                {level: 'yellow', icon: 'wind', title: '大风黄色预警'},
+                {level: 'blue', icon: 'cloud-fog2-fill', title: '大雾蓝色预警'},
+                {level: 'yellow', icon: 'snow', title: '强寒黄色预警'}
+            ];
+
+            const cities = [
+                '北京市', '上海市', '广东省广州市', '浙江省杭州市',
+                '江苏省南京市', '山东省青岛市', '四川省成都市',
+                '湖北省武汉市', '辽宁省沈阳市', '陕西省西安市'
+            ];
+
+            // 生成当前时间
+            const now = new Date();
+            const timeStr = now.toLocaleString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            });
+
+            // 随机选择3个预警类型
+            const selectedWarnings = [];
+            for (let i = 0; i < 3; i++) {
+                const randomTypeIndex = Math.floor(Math.random() * warningTypes.length);
+                const randomCityIndex = Math.floor(Math.random() * cities.length);
+
+                selectedWarnings.push({
+                    type: warningTypes[randomTypeIndex],
+                    city: cities[randomCityIndex],
+                    time: timeStr
+                });
+            }
+
+            // 清空并重新填充预警区域
+            const warningsContainer = $('#weather-warnings');
+            warningsContainer.empty();
+
+            // 添加新的预警项
+            selectedWarnings.forEach(warning => {
+                warningsContainer.append(`
+                    <div class="warning-item warning-level-${warning.type.level}">
+                        <div class="warning-icon">
+                            <i class="bi bi-${warning.type.icon}"></i>
+                        </div>
+                        <div class="warning-content">
+                            <div class="warning-title">${warning.type.title}</div>
+                            <div class="warning-area">${warning.city}</div>
+                            <div class="warning-time">${warning.time}</div>
+                        </div>
+                    </div>
+                `);
+            });
+
+            // 更新最后更新时间
+            $('#last-warning-time').text(timeStr);
+
+            // 恢复按钮状态
+            $('#refreshWarnings').html('<i class="bi bi-arrow-clockwise"></i> 刷新预警');
+            $('#refreshWarnings').prop('disabled', false);
+        }, 1000); // 模拟1秒的加载时间
+    });
+</script>
+<script>
+    // 天气分布图表初始化
+    var weatherChart = echarts.init(document.getElementById('weather-distribution'));
+
+    // 准备数据
+    const weatherData = {{ weather_dist_json | safe }};
+
+
+    // 配置项
+    var weatherOption = {
+        title: {
+            text: '天气类型分布',
+            left: 'center'
+        },
+        tooltip: {
+            trigger: 'item',
+            formatter: '{a} <br/>{b}: {c} ({d}%)'
+        },
+        legend: {
+            orient: 'vertical',
+            left: 'left',
+            data: weatherData.map(item => item.name)
+        },
+        series: [
+            {
+                name: '天气分布',
+                type: 'pie',
+                radius: '50%',
+                data: weatherData,
+                emphasis: {
+                    itemStyle: {
+                        shadowBlur: 10,
+                        shadowOffsetX: 0,
+                        shadowColor: 'rgba(0, 0, 0, 0.5)'
+                    }
+                }
+            }
+        ]
+    };
+
+    // 使用配置项显示图表
+    weatherChart.setOption(weatherOption);
+
+
+    const cityLabels = {{ city_labels | tojson }};
+    const cityValues = {{ city_values | tojson }};
+    const autoChart = echarts.init(document.getElementById('auto-scroll-bar'));
+    let currentIndex = 0;
+    const pageSize = 7;
+
+    function getPageData(start) {
+        return {
+            labels: cityLabels.slice(start, start + pageSize),
+            values: cityValues.slice(start, start + pageSize)
+        };
+    }
+
+    function renderChart(index) {
+        const {labels, values} = getPageData(index);
+
+        autoChart.setOption({
+            title: {
+                text: '城市温度自动轮播（条形图）',
+                left: 'center'
+            },
+            tooltip: {trigger: 'axis'},
+            grid: {left: '5%', right: '5%', bottom: '10%', containLabel: true},
+            xAxis: {type: 'value', name: '温度 (°C)'},
+            yAxis: {
+                type: 'category',
+                data: labels,
+                axisLabel: {interval: 0}
+            },
+            series: [{
+                data: values,
+                type: 'bar',
+                itemStyle: {color: '#00c0ef'},
+                barWidth: '40%'
+            }],
+            animationDurationUpdate: 1000
+        });
+    }
+
+    renderChart(0);
+    setInterval(() => {
+        currentIndex += pageSize;
+        if (currentIndex >= cityLabels.length) currentIndex = 0;
+        renderChart(currentIndex);
+    }, 2500);
+
+
+    // 声明地图图表变量
+    let mapChart = null;
+
+    // 和风天气API配置
+    const HEFENG_KEY = 'd57ec68b5ff245e785ebb14e164c7aa5'; // 和风天气API密钥
+    const HEFENG_API = 'https://api.qweather.com/v7';
+
+    // 省份-城市ID映射表
+    const PROVINCE_CITY_MAP = {
+        '北京': '101010100',
+        '天津': '101030100',
+        '河北': '101090101', // 石家庄
+        '山西': '101100101', // 太原
+        '内蒙古': '101080101', // 呼和浩特
+        '辽宁': '101070101', // 沈阳
+        '吉林': '101060101', // 长春
+        '黑龙江': '101050101', // 哈尔滨
+        '上海': '101020100',
+        '江苏': '101190101', // 南京
+        '浙江': '101210101', // 杭州
+        '安徽': '101220101', // 合肥
+        '福建': '101230101', // 福州
+        '江西': '101240101', // 南昌
+        '山东': '101120101', // 济南
+        '河南': '101180101', // 郑州
+        '湖北': '101200101', // 武汉
+        '湖南': '101250101', // 长沙
+        '广东': '101280101', // 广州
+        '广西': '101300101', // 南宁
+        '海南': '101310101', // 海口
+        '重庆': '101040100',
+        '四川': '101270101', // 成都
+        '贵州': '101260101', // 贵阳
+        '云南': '101290101', // 昆明
+        '西藏': '101140101', // 拉萨
+        '陕西': '101110101', // 西安
+        '甘肃': '101160101', // 兰州
+        '青海': '101150101', // 西宁
+        '宁夏': '101170101', // 银川
+        '新疆': '101130101', // 乌鲁木齐
+        '香港': '101320101',
+        '澳门': '101330101',
+        '台湾': '101340101' // 台北
+    };
+
+    // 获取实时天气数据
+    document.addEventListener('DOMContentLoaded', function () {
+        console.log('页面加载完成，开始初始化地图');
+
+        // 初始化图表
+        weatherChart.setOption(weatherOption);
+        renderChart(0);
+
+        if (!mapChart) {
+            mapChart = echarts.init(document.getElementById('map-chart'));
+        }
+        updateMapChart().catch(error => {
+            console.error('地图更新错误:', error);
+            $('#map-chart').html(
+                '<div class="alert alert-danger">地图加载失败，请检查网络连接后刷新页面</div>'
+            );
+        });
+    });
+
+
+    // 获取省份显示名称
+    function getDisplayName(province) {
+        if (['北京', '上海', '天津', '重庆'].includes(province)) {
+            return province + '市';
+        } else if (province === '内蒙古') {
+            return province + '自治区';
+        } else if (province === '广西') {
+            return province + '壮族自治区';
+        } else if (province === '西藏' || province === '宁夏') {
+            return province + '自治区';
+        } else if (province === '新疆') {
+            return province + '维吾尔自治区';
+        } else if (province === '香港' || province === '澳门') {
+            return province + '特别行政区';
+        } else if (province === '台湾') {
+            return province;
+        } else {
+            return province + '省';
+        }
+    }
+
+    // 确保地图数据加载完成
+    function loadChinaMap() {
+        return new Promise((resolve, reject) => {
+            // 如果已经加载了地图数据，直接返回
+            if (echarts.getMap('china')) {
+                console.log('中国地图数据已加载');
+                resolve();
+                return;
+            }
+
+            // 尝试从多个源加载地图数据
+            fetch('https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/json/china.json')
+                .then(response => response.json())
+                .then(chinaJson => {
+                    echarts.registerMap('china', chinaJson);
+                    console.log('中国地图数据加载成功');
+                    resolve();
+                })
+                .catch(error => {
+                    console.error('主源加载失败，尝试备用源:', error);
+                    // 尝试备用源
+                    fetch('https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json')
+                        .then(response => response.json())
+                        .then(chinaJson => {
+                            // 转换阿里云数据格式为ECharts格式
+                            const convertedData = {
+                                type: 'FeatureCollection',
+                                features: chinaJson.features.map(feature => ({
+                                    type: feature.type,
+                                    id: feature.properties.adcode,
+                                    properties: {
+                                        name: feature.properties.name,
+                                        cp: feature.properties.center,
+                                        childNum: 0
+                                    },
+                                    geometry: feature.geometry
+                                }))
+                            };
+                            echarts.registerMap('china', convertedData);
+                            console.log('中国地图数据从备用源加载成功');
+                            resolve();
+                        })
+                        .catch(backupError => {
+                            console.error('所有数据源加载失败:', backupError);
+                            reject(backupError);
+                        });
+                });
+        });
+    }
+
+
+    // 更新地图
+    async function updateMapChart() {
+        try {
+            // 先确保地图数据加载完成
+            await loadChinaMap();
+
+            const weatherData = await fetchWeatherData();
+
+            // 计算温度范围
+            const temperatures = weatherData.map(item => item.value);
+            const minTemp = Math.min(...temperatures);
+            const maxTemp = Math.max(...temperatures);
+
+            const mapOption = {
+                title: {
+                    text: '全国实时温度分布图',
+                    left: 'center',
+                    textStyle: {
+                        color: '#333',
+                        fontSize: 20,
+                        fontWeight: 'bold'
+                    }
+                },
+                tooltip: {
+                    trigger: 'item',
+                    formatter: function (params) {
+                        if (!params.data) return params.name;
+                        const extraData = params.data.extraData || {};
+                        return `${params.data.displayName}<br/>
+                                   实时温度: ${params.value.toFixed(1)}°C<br/>
+                                   体感温度: ${extraData.feelsLike}°C<br/>
+                                   相对湿度: ${extraData.humidity}%<br/>
+                                   风向: ${extraData.windDir}<br/>
+                                   风速: ${extraData.windSpeed}km/h`;
+                    }
+                },
+                visualMap: {
+                    min: minTemp,
+                    max: maxTemp,
+                    inRange: {
+                        color: ['#313695', '#4575b4', '#74add1', '#abd9e9', '#e0f3f8',
+                            '#ffffbf', '#fee090', '#fdae61', '#f46d43', '#d73027', '#a50026']
+                    },
+                    text: ['高温', '低温'],
+                    left: 'left',
+                    orient: 'vertical',
+                    calculable: true,
+                    itemWidth: 15,
+                    itemHeight: 100,
+                    textStyle: {
+                        color: '#333'
+                    }
+                },
+                series: [{
+                    name: '温度',
+                    type: 'map',
+                    map: 'china',
+                    roam: true,
+                    zoom: 1.2,
+                    label: {
+                        show: true,
+                        formatter: params => {
+                            return params.name + '\n' + (params.value || 0).toFixed(1) + '°C';
+                        },
+                        color: '#333',
+                        fontSize: 10,
+                        textShadow: '2px 2px 4px rgba(0, 0, 0, 0.3)'
+                    },
+                    emphasis: {
+                        label: {
+                            show: true,
+                            color: '#fff',
+                            fontSize: 14,
+                            fontWeight: 'bold'
+                        },
+                        itemStyle: {
+                            areaColor: '#0072ff',
+                            shadowBlur: 10,
+                            shadowColor: 'rgba(0, 114, 255, 0.5)'
+                        }
+                    },
+                    itemStyle: {
+                        borderColor: 'rgba(255, 255, 255, 0.5)',
+                        borderWidth: 1,
+                        areaColor: '#e0f3f8',
+                        shadowColor: 'rgba(0, 0, 0, 0.3)',
+                        shadowBlur: 5
+                    },
+                    data: weatherData
+                }]
+            };
+
+            mapChart.setOption(mapOption);
+
+            // 自动刷新数据（每10分钟）
+            setTimeout(updateMapChart, 600000);
+
+        } catch (error) {
+            console.error('更新地图失败:', error);
+            $('.chart-container#map-chart').append(
+                '<div class="alert alert-warning">部分数据加载失败，显示的可能是历史数据</div>'
+            );
+        }
+    }
+
+    // 获取备用数据
+    function getFallbackData(useRealistic = false) {
+        if (useRealistic) {
+            // 生成更真实的模拟数据，南方温度高，北方温度低
+            const northProvinces = ['黑龙江', '吉林', '辽宁', '内蒙古', '北京', '天津', '河北', '山西', '陕西', '甘肃', '青海', '宁夏', '新疆'];
+            const southProvinces = ['上海', '江苏', '浙江', '安徽', '福建', '江西', '山东', '河南', '湖北', '湖南', '广东', '广西', '海南', '重庆', '四川', '贵州', '云南', '西藏'];
+
+            return Object.keys(PROVINCE_CITY_MAP).map(province => {
+                // 生成随机温度，南方省份范围25-35，北方省份范围10-25
+                let baseTemp, tempRange;
+                if (northProvinces.includes(province)) {
+                    baseTemp = 10;
+                    tempRange = 15;
+                } else {
+                    baseTemp = 25;
+                    tempRange = 10;
+                }
+
+                const temp = baseTemp + Math.random() * tempRange;
+                return {
+                    name: province,
+                    value: parseFloat(temp.toFixed(1)),
+                    displayName: getDisplayName(province),
+                    extraData: {
+                        feelsLike: parseFloat((temp + (Math.random() * 2 - 1)).toFixed(1)),
+                        humidity: Math.floor(40 + Math.random() * 40),
+                        windSpeed: parseFloat((Math.random() * 5 + 1).toFixed(1)),
+                        windDir: ['东北', '东南', '西北', '西南', '东', '西', '南', '北'][Math.floor(Math.random() * 8)]
+                    }
+                };
+            });
+        } else {
+            // 简单的备用数据
+            return Object.keys(PROVINCE_CITY_MAP).map(province => ({
+                name: province,
+                value: 25,
+                displayName: getDisplayName(province)
+            }));
+        }
+    }
+
+    // 初始化地图
+    document.addEventListener('DOMContentLoaded', function () {
+        console.log('页面加载完成，开始初始化地图');
+
+        // 先初始化天气分布图表
+        weatherChart.setOption(weatherOption);
+        fetchWeatherData()
+        // 最后初始化地图
+        setTimeout(() => {
+            try {
+                console.log('开始加载地图数据');
+                // 初始化地图实例
+                if (!mapChart) {
+                    mapChart = echarts.init(document.getElementById('map-chart'));
+                }
+                updateMapChart().catch(error => {
+                    console.error('地图更新错误:', error);
+                    $('#map-chart').html(
+                        '<div class="alert alert-danger">地图加载失败，请检查网络连接后刷新页面</div>'
+                    );
+                });
+            } catch (error) {
+                console.error('地图初始化错误:', error);
+                $('#map-chart').html(
+                    '<div class="alert alert-danger">地图加载失败，请检查网络连接后刷新页面</div>'
+                );
+            }
+        }, 500); // 等待500毫秒再加载地图，确保其他图表先加载完成
+    });
+
+    // 响应式调整
+    window.addEventListener('resize', function () {
+        weatherChart.resize();
+        tempTrendChart.resize();
+        mapChart.resize();
+    });
+
+    // 添加自动刷新功能
+    const refreshInterval = 300000; // 5分钟自动刷新
+    let refreshTimer;
+
+    function startAutoRefresh() {
+        // 添加刷新控制按钮
+        const refreshControl = $('<div class="refresh-control mt-3 mb-3 text-center">' +
+            '<button id="refreshNow" class="btn btn-sm btn-primary mr-2">立即刷新数据</button>' +
+            '<button id="toggleRefresh" class="btn btn-sm btn-outline-secondary">暂停自动刷新</button>' +
+            '<span class="refresh-status ml-2">每5分钟自动刷新</span>' +
+            '</div>');
+
+        $('.dashboard').prepend(refreshControl);
+
+        // 立即刷新按钮
+        $('#refreshNow').click(function () {
+            location.reload();
+        });
+
+        // 定时刷新
+        refreshTimer = setInterval(function () {
+            updateMapChart();
+            // 显示刷新指示器
+            $('.refresh-status').text('数据已更新 - ' + new Date().toLocaleTimeString());
+            setTimeout(() => {
+                $('.refresh-status').text('每5分钟自动刷新');
+            }, 3000);
+        }, refreshInterval);
+
+        // 添加刷新控制功能
+        $('#toggleRefresh').click(function () {
+            if (refreshTimer) {
+                clearInterval(refreshTimer);
+                refreshTimer = null;
+                $(this).text('开启自动刷新');
+                $(this).removeClass('btn-outline-secondary').addClass('btn-outline-primary');
+                $('.refresh-status').text('自动刷新已暂停');
+            } else {
+                startAutoRefresh();
+                $(this).text('暂停自动刷新');
+                $(this).removeClass('btn-outline-primary').addClass('btn-outline-secondary');
+                $('.refresh-status').text('每5分钟自动刷新');
+            }
+        });
+    }
+
+    // 启动自动刷新
+    startAutoRefresh();
+
+    // 数据导出功能
+    function exportToCSV(data, filename) {
+        if (!data || data.length === 0) {
+            alert('没有可导出的数据');
+            return;
+        }
+
+        try {
+            // 准备CSV内容
+            let csvContent = 'data:text/csv;charset=utf-8,';
+
+            // 添加标题行
+            const headers = Object.keys(data[0]).join(',');
+            csvContent += headers + '\r\n';
+
+            // 添加数据行
+            data.forEach(function (item) {
+                const row = Object.values(item).join(',');
+                csvContent += row + '\r\n';
+            });
+
+            // 创建下载链接
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', filename);
+            document.body.appendChild(link);
+
+            // 触发下载
+            link.click();
+            document.body.removeChild(link);
+
+            console.log('数据导出成功:', filename);
+        } catch (error) {
+            console.error('数据导出失败:', error);
+            alert('数据导出失败: ' + error.message);
+        }
+    }
+
+    // 实时数据导出
+    $('#exportRealTimeData').click(function () {
+        const realTimeData = [];
+
+        {% if latest_data %}
+        realTimeData.push({
+            '指标': '当前气温',
+            '数值': '{{ latest_data.温度 }}°C',
+            '时间': '{{ latest_data.时间 }}'
+        });
+        realTimeData.push({
+            '指标': '天气状况',
+            '数值': '{{ latest_data.天气情况 }}',
+            '时间': '{{ latest_data.时间 }}'
+        });
+        realTimeData.push({
+            '指标': '相对湿度',
+            '数值': '{{ latest_data.湿度 }}%',
+            '时间': '{{ latest_data.时间 }}'
+        });
+        realTimeData.push({
+            '指标': '风力等级',
+            '数值': '{{ latest_data.风力等级 }}',
+            '时间': '{{ latest_data.时间 }}'
+        });
+        realTimeData.push({
+            '指标': '体感温度',
+            '数值': '{{ latest_data.体感温度 }}°C',
+            '时间': '{{ latest_data.时间 }}'
+        });
+        realTimeData.push({
+            '指标': '能见度',
+            '数值': '{{ latest_data.能见度 }} km',
+            '时间': '{{ latest_data.时间 }}'
+        });
+        {% else %}
+        realTimeData.push({
+            '指标': '平均气温',
+            '数值': '{{ avg_temp }}°C',
+            '时间': '当前'
+        });
+        realTimeData.push({
+            '指标': '平均湿度',
+            '数值': '{{ avg_humidity }}%',
+            '时间': '当前'
+        });
+        realTimeData.push({
+            '指标': '平均风力',
+            '数值': '{{ avg_wind }}m/s',
+            '时间': '当前'
+        });
+        realTimeData.push({
+            '指标': '平均能见度',
+            '数值': '{{ avg_visibility }} km',
+            '时间': '当前'
+        });
+        {% endif %}
+
+        exportToCSV(realTimeData, '天气实时数据_' + new Date().toISOString().slice(0, 10) + '.csv');
+    });
+        const bubbleChart = echarts.init(document.getElementById('bubble-chart'));
+
+bubbleChart.setOption({
+  tooltip: {
+    trigger: 'item',
+    formatter: param => `
+      ${param.data.name}<br/>
+      温度: ${param.data.value[0]}°C<br/>
+      湿度: ${param.data.value[1]}%<br/>
+      风力: ${param.data.value[2]}级`
+  },
+  visualMap: {
+    dimension: 0,
+    min: 0,
+    max: 40,
+    calculable: true,
+    orient: 'horizontal',
+    left: 'center',
+    bottom: 10,
+    inRange: {
+      color: ['#50a3ba', '#eac763', '#d94e5d']
+    }
+  },
+  xAxis: {
+    name: '温度 (°C)',
+    type: 'value'
+  },
+  yAxis: {
+    name: '湿度 (%)',
+    type: 'value'
+  },
+  series: [{
+    type: 'scatter',
+    data: {{ bubble_data_json | safe }},
+    symbolSize: val => val[2] * 15,
+    label: {
+      show: true,
+      formatter: p => p.data.name,
+      position: 'top'
+    },
+    emphasis: {
+      scale: true,
+      label: {
+        fontSize: 14,
+        fontWeight: 'bold'
+      }
+    },
+    itemStyle: {
+      shadowBlur: 20,
+      shadowColor: 'rgba(0, 0, 0, 0.3)',
+      opacity: 0.8
+    },
+    animationDuration: 2000,
+    animationEasing: 'elasticOut',
+    animationDelay: idx => idx * 100
+  }]
+});
+
+</script>
+
+
+{% endblock %}

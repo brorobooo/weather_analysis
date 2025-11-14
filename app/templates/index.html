@@ -1,0 +1,110 @@
+<!-- app/templates/index.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <!-- 天气统计卡片（五列） -->
+    <div class="row row-cols-1 row-cols-md-5 g-4 mb-4">
+        <div class="col">
+            <div class="card shadow text-center">
+                <div class="card-body bg-info text-white">
+                    <h5 class="card-title"><i class="wi wi-day-sunny"></i> 晴天</h5>
+                    <h2 class="display-4">{{ weather_stats.晴 }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card shadow text-center">
+                <div class="card-body bg-primary text-white">
+                    <h5 class="card-title"><i class="wi wi-rain"></i> 雨天</h5>
+                    <h2 class="display-4">{{ weather_stats.雨 }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card shadow text-center">
+                <div class="card-body bg-secondary text-white">
+                    <h5 class="card-title"><i class="wi wi-cloudy"></i> 多云</h5>
+                    <h2 class="display-4">{{ weather_stats.多云 }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card shadow text-center">
+                <div class="card-body bg-warning text-white">
+                    <h5 class="card-title"><i class="wi wi-fog"></i> 雾天</h5>
+                    <h2 class="display-4">{{ weather_stats.雾 }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card shadow text-center">
+                <div class="card-body bg-light">
+                    <h5 class="card-title"><i class="wi wi-snow"></i> 雪天</h5>
+                    <h2 class="display-4">{{ weather_stats.雪 }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 图表区域（二乘二） -->
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+        <div class="col">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5 class="card-title text-center"><i class="bi bi-thermometer-high"></i> 全国最高温度TOP10</h5>
+                    <div class="chart-container">{{ charts.temp_top10|safe }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5 class="card-title text-center"><i class="bi bi-thermometer-low"></i> 全国最低温度TOP10</h5>
+                    <div class="chart-container">{{ charts.temp_low|safe }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5 class="card-title text-center"><i class="bi bi-wind"></i> 全国风速TOP10</h5>
+                    <div class="chart-container">{{ charts.wind_pie|safe }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5 class="card-title text-center"><i class="bi bi-moisture"></i> 全国湿度TOP10</h5>
+                    <div class="chart-container">{{ charts.humidity_ring|safe }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<script>
+    // 图表容器适配
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.chart-container').forEach(function (container) {
+            container.style.height = '300px';
+            const iframes = container.querySelectorAll('iframe');
+            if (iframes.length > 0) {
+                iframes.forEach(function (iframe) {
+                    iframe.style.backgroundColor = 'transparent';
+                    iframe.style.height = '100%';
+                    iframe.style.width = '100%';
+                });
+            }
+        });
+    });
+</script>
+{% endblock %}

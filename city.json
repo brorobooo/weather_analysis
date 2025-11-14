@@ -1,0 +1,1370 @@
+[
+    {
+        "areacode": 101010100,
+        "city": "北京"
+    },
+    {
+        "areacode": 101030100,
+        "city": "天津"
+    },
+    {
+        "areacode": 101090501,
+        "city": "唐山"
+    },
+    {
+        "areacode": 101091101,
+        "city": "秦皇岛"
+    },
+    {
+        "areacode": 101091001,
+        "city": "邯郸"
+    },
+    {
+        "areacode": 101090901,
+        "city": "邢台"
+    },
+    {
+        "areacode": 101090201,
+        "city": "保定"
+    },
+    {
+        "areacode": 101090301,
+        "city": "张家口"
+    },
+    {
+        "areacode": 101090402,
+        "city": "承德"
+    },
+    {
+        "areacode": 101090701,
+        "city": "沧州"
+    },
+    {
+        "areacode": 101090601,
+        "city": "廊坊"
+    },
+    {
+        "areacode": 101090801,
+        "city": "衡水"
+    },
+    {
+        "areacode": 101090101,
+        "city": "石家庄"
+    },
+    {
+        "areacode": 101100101,
+        "city": "太原"
+    },
+    {
+        "areacode": 101100201,
+        "city": "大同"
+    },
+    {
+        "areacode": 101100301,
+        "city": "阳泉"
+    },
+    {
+        "areacode": 101100501,
+        "city": "长治"
+    },
+    {
+        "areacode": 101100601,
+        "city": "晋城"
+    },
+    {
+        "areacode": 101100901,
+        "city": "朔州"
+    },
+    {
+        "areacode": 101100401,
+        "city": "晋中"
+    },
+    {
+        "areacode": 101100801,
+        "city": "运城"
+    },
+    {
+        "areacode": 101101001,
+        "city": "忻州"
+    },
+    {
+        "areacode": 101100701,
+        "city": "临汾"
+    },
+    {
+        "areacode": 101101100,
+        "city": "吕梁"
+    },
+    {
+        "areacode": 101080201,
+        "city": "包头"
+    },
+    {
+        "areacode": 101080301,
+        "city": "乌海"
+    },
+    {
+        "areacode": 101080601,
+        "city": "赤峰"
+    },
+    {
+        "areacode": 101080501,
+        "city": "通辽"
+    },
+    {
+        "areacode": 101080701,
+        "city": "鄂尔多斯"
+    },
+    {
+        "areacode": 101081013,
+        "city": "呼伦贝尔"
+    },
+    {
+        "areacode": 101080811,
+        "city": "巴彦淖尔"
+    },
+    {
+        "areacode": 101080405,
+        "city": "乌兰察布"
+    },
+    {
+        "areacode": 101081108,
+        "city": "兴安盟"
+    },
+    {
+        "areacode": 101080902,
+        "city": "锡林郭勒盟"
+    },
+    {
+        "areacode": 101081213,
+        "city": "阿拉善盟"
+    },
+    {
+        "areacode": 101080101,
+        "city": "呼和浩特"
+    },
+    {
+        "areacode": 101070201,
+        "city": "大连"
+    },
+    {
+        "areacode": 101070301,
+        "city": "鞍山"
+    },
+    {
+        "areacode": 101070401,
+        "city": "抚顺"
+    },
+    {
+        "areacode": 101070501,
+        "city": "本溪"
+    },
+    {
+        "areacode": 101070601,
+        "city": "丹东"
+    },
+    {
+        "areacode": 101070701,
+        "city": "锦州"
+    },
+    {
+        "areacode": 101070801,
+        "city": "营口"
+    },
+    {
+        "areacode": 101070901,
+        "city": "阜新"
+    },
+    {
+        "areacode": 101071001,
+        "city": "辽阳"
+    },
+    {
+        "areacode": 101071301,
+        "city": "盘锦"
+    },
+    {
+        "areacode": 101071101,
+        "city": "铁岭"
+    },
+    {
+        "areacode": 101071201,
+        "city": "朝阳"
+    },
+    {
+        "areacode": 101071401,
+        "city": "葫芦岛"
+    },
+    {
+        "areacode": 101070101,
+        "city": "沈阳"
+    },
+    {
+        "areacode": 101060201,
+        "city": "吉林"
+    },
+    {
+        "areacode": 101060401,
+        "city": "四平"
+    },
+    {
+        "areacode": 101060701,
+        "city": "辽源"
+    },
+    {
+        "areacode": 101060501,
+        "city": "通化"
+    },
+    {
+        "areacode": 101060901,
+        "city": "白山"
+    },
+    {
+        "areacode": 101060801,
+        "city": "松原"
+    },
+    {
+        "areacode": 101060601,
+        "city": "白城"
+    },
+    {
+        "areacode": 101060306,
+        "city": "延边朝鲜族自治州"
+    },
+    {
+        "areacode": 101060101,
+        "city": "长春"
+    },
+    {
+        "areacode": 101050101,
+        "city": "哈尔滨"
+    },
+    {
+        "areacode": 101050201,
+        "city": "齐齐哈尔"
+    },
+    {
+        "areacode": 101051101,
+        "city": "鸡西"
+    },
+    {
+        "areacode": 101051201,
+        "city": "鹤岗"
+    },
+    {
+        "areacode": 101051301,
+        "city": "双鸭山"
+    },
+    {
+        "areacode": 101050901,
+        "city": "大庆"
+    },
+    {
+        "areacode": 101050801,
+        "city": "伊春"
+    },
+    {
+        "areacode": 101050401,
+        "city": "佳木斯"
+    },
+    {
+        "areacode": 101051002,
+        "city": "七台河"
+    },
+    {
+        "areacode": 101050301,
+        "city": "牡丹江"
+    },
+    {
+        "areacode": 101050601,
+        "city": "黑河"
+    },
+    {
+        "areacode": 101050501,
+        "city": "绥化"
+    },
+    {
+        "areacode": 101050701,
+        "city": "大兴安岭地区"
+    },
+    {
+        "areacode": 101020100,
+        "city": "上海"
+    },
+    {
+        "areacode": 101190101,
+        "city": "南京"
+    },
+    {
+        "areacode": 101190201,
+        "city": "无锡"
+    },
+    {
+        "areacode": 101190801,
+        "city": "徐州"
+    },
+    {
+        "areacode": 101191101,
+        "city": "常州"
+    },
+    {
+        "areacode": 101190401,
+        "city": "苏州"
+    },
+    {
+        "areacode": 101190501,
+        "city": "南通"
+    },
+    {
+        "areacode": 101191001,
+        "city": "连云港"
+    },
+    {
+        "areacode": 101190901,
+        "city": "淮安"
+    },
+    {
+        "areacode": 101190601,
+        "city": "扬州"
+    },
+    {
+        "areacode": 101190301,
+        "city": "镇江"
+    },
+    {
+        "areacode": 101191201,
+        "city": "泰州"
+    },
+    {
+        "areacode": 101191301,
+        "city": "宿迁"
+    },
+    {
+        "areacode": 101190701,
+        "city": "盐城"
+    },
+    {
+        "areacode": 101210401,
+        "city": "宁波"
+    },
+    {
+        "areacode": 101210701,
+        "city": "温州"
+    },
+    {
+        "areacode": 101210301,
+        "city": "嘉兴"
+    },
+    {
+        "areacode": 101210201,
+        "city": "湖州"
+    },
+    {
+        "areacode": 101210901,
+        "city": "金华"
+    },
+    {
+        "areacode": 101211001,
+        "city": "衢州"
+    },
+    {
+        "areacode": 101211101,
+        "city": "舟山"
+    },
+    {
+        "areacode": 101210601,
+        "city": "台州"
+    },
+    {
+        "areacode": 101210801,
+        "city": "丽水"
+    },
+    {
+        "areacode": 101210507,
+        "city": "绍兴"
+    },
+    {
+        "areacode": 101210101,
+        "city": "杭州"
+    },
+    {
+        "areacode": 101220301,
+        "city": "芜湖"
+    },
+    {
+        "areacode": 101220201,
+        "city": "蚌埠"
+    },
+    {
+        "areacode": 101220101,
+        "city": "合肥"
+    },
+    {
+        "areacode": 101220401,
+        "city": "淮南"
+    },
+    {
+        "areacode": 101220501,
+        "city": "马鞍山"
+    },
+    {
+        "areacode": 101221201,
+        "city": "淮北"
+    },
+    {
+        "areacode": 101221301,
+        "city": "铜陵"
+    },
+    {
+        "areacode": 101220601,
+        "city": "安庆"
+    },
+    {
+        "areacode": 101221001,
+        "city": "黄山"
+    },
+    {
+        "areacode": 101221101,
+        "city": "滁州"
+    },
+    {
+        "areacode": 101220801,
+        "city": "阜阳"
+    },
+    {
+        "areacode": 101220701,
+        "city": "宿州"
+    },
+    {
+        "areacode": 101221501,
+        "city": "六安"
+    },
+    {
+        "areacode": 101220901,
+        "city": "亳州"
+    },
+    {
+        "areacode": 101221701,
+        "city": "池州"
+    },
+    {
+        "areacode": 101221401,
+        "city": "宣城"
+    },
+    {
+        "areacode": 101230201,
+        "city": "厦门"
+    },
+    {
+        "areacode": 101230401,
+        "city": "莆田"
+    },
+    {
+        "areacode": 101230801,
+        "city": "三明"
+    },
+    {
+        "areacode": 101230501,
+        "city": "泉州"
+    },
+    {
+        "areacode": 101230601,
+        "city": "漳州"
+    },
+    {
+        "areacode": 101230901,
+        "city": "南平"
+    },
+    {
+        "areacode": 101230701,
+        "city": "龙岩"
+    },
+    {
+        "areacode": 101230301,
+        "city": "宁德"
+    },
+    {
+        "areacode": 101230101,
+        "city": "福州"
+    },
+    {
+        "areacode": 101240801,
+        "city": "景德镇"
+    },
+    {
+        "areacode": 101240901,
+        "city": "萍乡"
+    },
+    {
+        "areacode": 101241001,
+        "city": "新余"
+    },
+    {
+        "areacode": 101241101,
+        "city": "鹰潭"
+    },
+    {
+        "areacode": 101240701,
+        "city": "赣州"
+    },
+    {
+        "areacode": 101240601,
+        "city": "吉安"
+    },
+    {
+        "areacode": 101240501,
+        "city": "宜春"
+    },
+    {
+        "areacode": 101240401,
+        "city": "抚州"
+    },
+    {
+        "areacode": 101240301,
+        "city": "上饶"
+    },
+    {
+        "areacode": 101240201,
+        "city": "九江"
+    },
+    {
+        "areacode": 101240101,
+        "city": "南昌"
+    },
+    {
+        "areacode": 101120101,
+        "city": "济南"
+    },
+    {
+        "areacode": 101120201,
+        "city": "青岛"
+    },
+    {
+        "areacode": 101120301,
+        "city": "淄博"
+    },
+    {
+        "areacode": 101121401,
+        "city": "枣庄"
+    },
+    {
+        "areacode": 101121201,
+        "city": "东营"
+    },
+    {
+        "areacode": 101120501,
+        "city": "烟台"
+    },
+    {
+        "areacode": 101120601,
+        "city": "潍坊"
+    },
+    {
+        "areacode": 101120701,
+        "city": "济宁"
+    },
+    {
+        "areacode": 101121301,
+        "city": "威海"
+    },
+    {
+        "areacode": 101121501,
+        "city": "日照"
+    },
+    {
+        "areacode": 101120901,
+        "city": "临沂"
+    },
+    {
+        "areacode": 101120401,
+        "city": "德州"
+    },
+    {
+        "areacode": 101121701,
+        "city": "聊城"
+    },
+    {
+        "areacode": 101121101,
+        "city": "滨州"
+    },
+    {
+        "areacode": 101121001,
+        "city": "菏泽"
+    },
+    {
+        "areacode": 101120801,
+        "city": "泰安"
+    },
+    {
+        "areacode": 101180801,
+        "city": "开封"
+    },
+    {
+        "areacode": 101180901,
+        "city": "洛阳"
+    },
+    {
+        "areacode": 101180501,
+        "city": "平顶山"
+    },
+    {
+        "areacode": 101180201,
+        "city": "安阳"
+    },
+    {
+        "areacode": 101181201,
+        "city": "鹤壁"
+    },
+    {
+        "areacode": 101180301,
+        "city": "新乡"
+    },
+    {
+        "areacode": 101181101,
+        "city": "焦作"
+    },
+    {
+        "areacode": 101181301,
+        "city": "濮阳"
+    },
+    {
+        "areacode": 101180401,
+        "city": "许昌"
+    },
+    {
+        "areacode": 101181501,
+        "city": "漯河"
+    },
+    {
+        "areacode": 101181701,
+        "city": "三门峡"
+    },
+    {
+        "areacode": 101180701,
+        "city": "南阳"
+    },
+    {
+        "areacode": 101181001,
+        "city": "商丘"
+    },
+    {
+        "areacode": 101180601,
+        "city": "信阳"
+    },
+    {
+        "areacode": 101181401,
+        "city": "周口"
+    },
+    {
+        "areacode": 101181601,
+        "city": "驻马店"
+    },
+    {
+        "areacode": 101180101,
+        "city": "郑州"
+    },
+    {
+        "areacode": 101200601,
+        "city": "黄石"
+    },
+    {
+        "areacode": 101201101,
+        "city": "十堰"
+    },
+    {
+        "areacode": 101200901,
+        "city": "宜昌"
+    },
+    {
+        "areacode": 101200201,
+        "city": "襄阳"
+    },
+    {
+        "areacode": 101200301,
+        "city": "鄂州"
+    },
+    {
+        "areacode": 101201401,
+        "city": "荆门"
+    },
+    {
+        "areacode": 101200401,
+        "city": "孝感"
+    },
+    {
+        "areacode": 101200801,
+        "city": "荆州"
+    },
+    {
+        "areacode": 101200501,
+        "city": "黄冈"
+    },
+    {
+        "areacode": 101200701,
+        "city": "咸宁"
+    },
+    {
+        "areacode": 101201301,
+        "city": "随州"
+    },
+    {
+        "areacode": 101201001,
+        "city": "恩施土家族苗族自治州"
+    },
+    {
+        "areacode": 101200101,
+        "city": "武汉"
+    },
+    {
+        "areacode": 101250301,
+        "city": "株洲"
+    },
+    {
+        "areacode": 101250201,
+        "city": "湘潭"
+    },
+    {
+        "areacode": 101250401,
+        "city": "衡阳"
+    },
+    {
+        "areacode": 101250901,
+        "city": "邵阳"
+    },
+    {
+        "areacode": 101251001,
+        "city": "岳阳"
+    },
+    {
+        "areacode": 101250601,
+        "city": "常德"
+    },
+    {
+        "areacode": 101251101,
+        "city": "张家界"
+    },
+    {
+        "areacode": 101250700,
+        "city": "益阳"
+    },
+    {
+        "areacode": 101250501,
+        "city": "郴州"
+    },
+    {
+        "areacode": 101251401,
+        "city": "永州"
+    },
+    {
+        "areacode": 101251201,
+        "city": "怀化"
+    },
+    {
+        "areacode": 101250801,
+        "city": "娄底"
+    },
+    {
+        "areacode": 101251509,
+        "city": "湘西土家族苗族自治州"
+    },
+    {
+        "areacode": 101250101,
+        "city": "长沙"
+    },
+    {
+        "areacode": 101280201,
+        "city": "韶关"
+    },
+    {
+        "areacode": 101280601,
+        "city": "深圳"
+    },
+    {
+        "areacode": 101280701,
+        "city": "珠海"
+    },
+    {
+        "areacode": 101280501,
+        "city": "汕头"
+    },
+    {
+        "areacode": 101280800,
+        "city": "佛山"
+    },
+    {
+        "areacode": 101281101,
+        "city": "江门"
+    },
+    {
+        "areacode": 101281001,
+        "city": "湛江"
+    },
+    {
+        "areacode": 101282001,
+        "city": "茂名"
+    },
+    {
+        "areacode": 101280901,
+        "city": "肇庆"
+    },
+    {
+        "areacode": 101280301,
+        "city": "惠州"
+    },
+    {
+        "areacode": 101280401,
+        "city": "梅州"
+    },
+    {
+        "areacode": 101282101,
+        "city": "汕尾"
+    },
+    {
+        "areacode": 101281201,
+        "city": "河源"
+    },
+    {
+        "areacode": 101281801,
+        "city": "阳江"
+    },
+    {
+        "areacode": 101281301,
+        "city": "清远"
+    },
+    {
+        "areacode": 101281501,
+        "city": "潮州"
+    },
+    {
+        "areacode": 101281901,
+        "city": "揭阳"
+    },
+    {
+        "areacode": 101281401,
+        "city": "云浮"
+    },
+    {
+        "areacode": 101280101,
+        "city": "广州"
+    },
+    {
+        "areacode": 101300301,
+        "city": "柳州"
+    },
+    {
+        "areacode": 101300501,
+        "city": "桂林"
+    },
+    {
+        "areacode": 101300601,
+        "city": "梧州"
+    },
+    {
+        "areacode": 101301301,
+        "city": "北海"
+    },
+    {
+        "areacode": 101301401,
+        "city": "防城港"
+    },
+    {
+        "areacode": 101301101,
+        "city": "钦州"
+    },
+    {
+        "areacode": 101300801,
+        "city": "贵港"
+    },
+    {
+        "areacode": 101300901,
+        "city": "玉林"
+    },
+    {
+        "areacode": 101301001,
+        "city": "百色"
+    },
+    {
+        "areacode": 101300701,
+        "city": "贺州"
+    },
+    {
+        "areacode": 101301201,
+        "city": "河池"
+    },
+    {
+        "areacode": 101300401,
+        "city": "来宾"
+    },
+    {
+        "areacode": 101300201,
+        "city": "崇左"
+    },
+    {
+        "areacode": 101300101,
+        "city": "南宁"
+    },
+    {
+        "areacode": 101310101,
+        "city": "海口"
+    },
+    {
+        "areacode": 101310201,
+        "city": "三亚"
+    },
+    {
+        "areacode": 101310301,
+        "city": "三沙"
+    },
+    {
+        "areacode": 101040100,
+        "city": "重庆"
+    },
+    {
+        "areacode": 101270101,
+        "city": "成都"
+    },
+    {
+        "areacode": 101270301,
+        "city": "自贡"
+    },
+    {
+        "areacode": 101270201,
+        "city": "攀枝花"
+    },
+    {
+        "areacode": 101271001,
+        "city": "泸州"
+    },
+    {
+        "areacode": 101272001,
+        "city": "德阳"
+    },
+    {
+        "areacode": 101270401,
+        "city": "绵阳"
+    },
+    {
+        "areacode": 101272101,
+        "city": "广元"
+    },
+    {
+        "areacode": 101270701,
+        "city": "遂宁"
+    },
+    {
+        "areacode": 101271201,
+        "city": "内江"
+    },
+    {
+        "areacode": 101271401,
+        "city": "乐山"
+    },
+    {
+        "areacode": 101270501,
+        "city": "南充"
+    },
+    {
+        "areacode": 101271501,
+        "city": "眉山"
+    },
+    {
+        "areacode": 101271101,
+        "city": "宜宾"
+    },
+    {
+        "areacode": 101270801,
+        "city": "广安"
+    },
+    {
+        "areacode": 101270601,
+        "city": "达州"
+    },
+    {
+        "areacode": 101271701,
+        "city": "雅安"
+    },
+    {
+        "areacode": 101270901,
+        "city": "巴中"
+    },
+    {
+        "areacode": 101271301,
+        "city": "资阳"
+    },
+    {
+        "areacode": 101271901,
+        "city": "阿坝藏族羌族自治州"
+    },
+    {
+        "areacode": 101271801,
+        "city": "甘孜藏族自治州"
+    },
+    {
+        "areacode": 101271601,
+        "city": "凉山彝族自治州"
+    },
+    {
+        "areacode": 101260101,
+        "city": "贵阳"
+    },
+    {
+        "areacode": 101260803,
+        "city": "六盘水"
+    },
+    {
+        "areacode": 101260201,
+        "city": "遵义"
+    },
+    {
+        "areacode": 101260301,
+        "city": "安顺"
+    },
+    {
+        "areacode": 101260701,
+        "city": "毕节"
+    },
+    {
+        "areacode": 101260601,
+        "city": "铜仁"
+    },
+    {
+        "areacode": 101260906,
+        "city": "黔西南布依族苗族自治州"
+    },
+    {
+        "areacode": 101260506,
+        "city": "黔东南苗族侗族自治州"
+    },
+    {
+        "areacode": 101260413,
+        "city": "黔南布依族苗族自治州"
+    },
+    {
+        "areacode": 101290101,
+        "city": "昆明"
+    },
+    {
+        "areacode": 101290701,
+        "city": "玉溪"
+    },
+    {
+        "areacode": 101290501,
+        "city": "保山"
+    },
+    {
+        "areacode": 101291001,
+        "city": "昭通"
+    },
+    {
+        "areacode": 101291401,
+        "city": "丽江"
+    },
+    {
+        "areacode": 101290901,
+        "city": "普洱"
+    },
+    {
+        "areacode": 101291101,
+        "city": "临沧"
+    },
+    {
+        "areacode": 101290801,
+        "city": "楚雄彝族自治州"
+    },
+    {
+        "areacode": 101290301,
+        "city": "红河哈尼族彝族自治州"
+    },
+    {
+        "areacode": 101290601,
+        "city": "文山壮族苗族自治州"
+    },
+    {
+        "areacode": 101291602,
+        "city": "西双版纳傣族自治州"
+    },
+    {
+        "areacode": 101290201,
+        "city": "大理白族自治州"
+    },
+    {
+        "areacode": 101291501,
+        "city": "德宏傣族景颇族自治州"
+    },
+    {
+        "areacode": 101291305,
+        "city": "迪庆藏族自治州"
+    },
+    {
+        "areacode": 101291201,
+        "city": "怒江傈僳族自治州"
+    },
+    {
+        "areacode": 101290401,
+        "city": "曲靖"
+    },
+    {
+        "areacode": 101140101,
+        "city": "拉萨"
+    },
+    {
+        "areacode": 101140201,
+        "city": "日喀则"
+    },
+    {
+        "areacode": 101140501,
+        "city": "昌都"
+    },
+    {
+        "areacode": 101140401,
+        "city": "林芝"
+    },
+    {
+        "areacode": 101140301,
+        "city": "山南"
+    },
+    {
+        "areacode": 101140601,
+        "city": "那曲"
+    },
+    {
+        "areacode": 101140701,
+        "city": "阿里地区"
+    },
+    {
+        "areacode": 101110101,
+        "city": "西安"
+    },
+    {
+        "areacode": 101111001,
+        "city": "铜川"
+    },
+    {
+        "areacode": 101110901,
+        "city": "宝鸡"
+    },
+    {
+        "areacode": 101110200,
+        "city": "咸阳"
+    },
+    {
+        "areacode": 101110501,
+        "city": "渭南"
+    },
+    {
+        "areacode": 101110300,
+        "city": "延安"
+    },
+    {
+        "areacode": 101110801,
+        "city": "汉中"
+    },
+    {
+        "areacode": 101110401,
+        "city": "榆林"
+    },
+    {
+        "areacode": 101110701,
+        "city": "安康"
+    },
+    {
+        "areacode": 101110601,
+        "city": "商洛"
+    },
+    {
+        "areacode": 101160601,
+        "city": "金昌"
+    },
+    {
+        "areacode": 101161301,
+        "city": "白银"
+    },
+    {
+        "areacode": 101160901,
+        "city": "天水"
+    },
+    {
+        "areacode": 101160501,
+        "city": "武威"
+    },
+    {
+        "areacode": 101160701,
+        "city": "张掖"
+    },
+    {
+        "areacode": 101160301,
+        "city": "平凉"
+    },
+    {
+        "areacode": 101160801,
+        "city": "酒泉"
+    },
+    {
+        "areacode": 101160401,
+        "city": "庆阳"
+    },
+    {
+        "areacode": 101160201,
+        "city": "定西"
+    },
+    {
+        "areacode": 101161010,
+        "city": "陇南"
+    },
+    {
+        "areacode": 101161101,
+        "city": "临夏回族自治州"
+    },
+    {
+        "areacode": 101161209,
+        "city": "甘南藏族自治州"
+    },
+    {
+        "areacode": 101160101,
+        "city": "兰州"
+    },
+    {
+        "areacode": 101150207,
+        "city": "海东"
+    },
+    {
+        "areacode": 101150804,
+        "city": "海北藏族自治州"
+    },
+    {
+        "areacode": 101150305,
+        "city": "黄南藏族自治州"
+    },
+    {
+        "areacode": 101150402,
+        "city": "海南藏族自治州"
+    },
+    {
+        "areacode": 101150507,
+        "city": "果洛藏族自治州"
+    },
+    {
+        "areacode": 101150601,
+        "city": "玉树藏族自治州"
+    },
+    {
+        "areacode": 101150101,
+        "city": "西宁"
+    },
+    {
+        "areacode": 101150702,
+        "city": "海西蒙古族藏族自治州"
+    },
+    {
+        "areacode": 101170201,
+        "city": "石嘴山"
+    },
+    {
+        "areacode": 101170301,
+        "city": "吴忠"
+    },
+    {
+        "areacode": 101170401,
+        "city": "固原"
+    },
+    {
+        "areacode": 101170501,
+        "city": "中卫"
+    },
+    {
+        "areacode": 101170101,
+        "city": "银川"
+    },
+    {
+        "areacode": 101130201,
+        "city": "克拉玛依"
+    },
+    {
+        "areacode": 101130501,
+        "city": "吐鲁番"
+    },
+    {
+        "areacode": 101131201,
+        "city": "哈密"
+    },
+    {
+        "areacode": 101131604,
+        "city": "博尔塔拉蒙古自治州"
+    },
+    {
+        "areacode": 101130609,
+        "city": "巴音郭楞蒙古自治州"
+    },
+    {
+        "areacode": 101130801,
+        "city": "阿克苏地区"
+    },
+    {
+        "areacode": 101131505,
+        "city": "克孜勒苏柯尔克孜自治州"
+    },
+    {
+        "areacode": 101130901,
+        "city": "喀什地区"
+    },
+    {
+        "areacode": 101131301,
+        "city": "和田地区"
+    },
+    {
+        "areacode": 101131012,
+        "city": "伊犁哈萨克自治州"
+    },
+    {
+        "areacode": 101131101,
+        "city": "塔城地区"
+    },
+    {
+        "areacode": 101131401,
+        "city": "阿勒泰地区"
+    },
+    {
+        "areacode": 101130401,
+        "city": "昌吉回族自治州"
+    },
+    {
+        "areacode": 101130101,
+        "city": "乌鲁木齐"
+    },
+    {
+        "areacode": 101340113,
+        "city": "台北"
+    },
+    {
+        "areacode": 101340239,
+        "city": "高雄"
+    },
+    {
+        "areacode": 101340330,
+        "city": "新北"
+    },
+    {
+        "areacode": 101340430,
+        "city": "台中"
+    },
+    {
+        "areacode": 101340538,
+        "city": "台南"
+    },
+    {
+        "areacode": 101340616,
+        "city": "桃园"
+    },
+    {
+        "areacode": 101320100,
+        "city": "香港"
+    },
+    {
+        "areacode": 101320119,
+        "city": "香港"
+    },
+    {
+        "areacode": 101330109,
+        "city": "澳门"
+    }
+]

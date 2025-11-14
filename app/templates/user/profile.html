@@ -1,0 +1,387 @@
+{% extends "base.html" %}
+{% block title %}个人中心{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="card shadow-lg border-0 rounded-3">
+        <!-- 卡片头部 -->
+        <div class="card-header bg-primary text-white rounded-top-3">
+            <h3 class="mb-0"><i class="fas fa-user-cog me-2"></i>个人中心</h3>
+        </div>
+
+        <!-- 卡片主体 -->
+        <div class="card-body">
+            <!-- 账户信息模块 -->
+            <div class="row mb-4 g-4">
+                <div class="col-md-6">
+                    <div class="card h-100 border-primary">
+                        <div class="card-header bg-transparent border-primary">
+                            <h4 class="mb-0"><i class="bi bi-person-badge me-2"></i>账户信息</h4>
+                        </div>
+                        <div class="card-body">
+                            <dl class="row mb-0">
+                                <dt class="col-sm-4 text-muted">用户名</dt>
+                                <dd class="col-sm-8">{{ current_user.username }}</dd>
+
+                                <dt class="col-sm-4 text-muted">注册邮箱</dt>
+                                <dd class="col-sm-8">{{ current_user.email }}</dd>
+
+                                <dt class="col-sm-4 text-muted">最后修改</dt>
+                                <dd class="col-sm-8">
+                                    {% if current_user.last_email_update %}
+                                    {{ current_user.last_email_update.strftime('%Y-%m-%d %H:%M') }}
+                                    {% else %}
+                                    <span class="text-muted">从未修改</span>
+                                    {% endif %}
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 安全提示模块 -->
+                <div class="col-md-6">
+                    <div class="card h-100 border-warning">
+                        <div class="card-header bg-transparent border-warning">
+                            <h4 class="mb-0"><i class="bi bi-shield-check me-2"></i>安全提示</h4>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2">
+                                    <i class="bi bi-clock-history me-2"></i>
+                                    最后密码修改：{{ current_user.last_password_update.strftime('%Y-%m-%d') if
+                                    current_user.last_password_update else '从未修改' }}
+                                </li>
+                                <li>
+                                    <i class="bi bi-calendar-plus me-2"></i>
+                                    账户创建时间：{{ current_user.search_history[0].search_time.strftime('%Y-%m-%d') if
+                                    current_user.search_history else '无记录' }}
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 修改密码模块 -->
+            <div class="mb-4">
+                <button class="btn btn-outline-primary w-100" onclick="toggleForm('passwordForm')">
+                    <i class="bi bi-key me-2"></i>修改密码
+                </button>
+                <div id="passwordForm" class="card mt-2 collapse">
+                    <div class="card-body">
+                        {% if password_form.errors %}
+                        <div class="alert alert-danger">
+                            <!-- 全局错误提示 -->
+                        </div>
+                        {% endif %}
+                        <form method="POST">
+                            {{ password_form.hidden_tag() }}
+                            <div class="row g-3">
+                                <!-- 原密码 -->
+                                <div class="col-12">
+                                    <div class="mb-3">
+                                        {{ password_form.old_password.label(class="form-label") }}
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                            {{ password_form.old_password(class="form-control") }}
+                                        </div>
+                                        {% if password_form.old_password.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {{ password_form.old_password.errors[0] }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <!-- 新密码 -->
+                                <!-- 新密码输入字段 -->
+                                <div class="col-12">
+                                    <div class="mb-3">
+                                        {{ password_form.new_password.label(class="form-label") }}
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                                            {{ password_form.new_password(
+                                            class="form-control" + (' is-invalid' if password_form.new_password.errors
+                                            else ''),
+                                            id="new_password",
+                                            **{'aria-describedby': 'password-feedback'}
+                                            ) }}
+                                        </div>
+                                        <!-- 实时错误提示 -->
+                                        <div id="password-feedback" class="invalid-feedback d-block"
+                                             style="display: none;"></div>
+                                        <!-- 后端错误提示 -->
+                                        {% if password_form.new_password.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {{ password_form.new_password.errors[0] }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <!-- 确认密码输入字段 -->
+                                <div class="col-12">
+                                    <div class="mb-3">
+                                        {{ password_form.confirm_password.label(class="form-label") }}
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                                            {{ password_form.confirm_password(
+                                            class="form-control" + (' is-invalid' if
+                                            password_form.confirm_password.errors else ''),
+                                            id="confirm_password",
+                                            **{'aria-describedby': 'confirm-feedback'}
+                                            ) }}
+                                        </div>
+                                        <!-- 一致性错误提示 -->
+                                        <div id="confirm-feedback" class="invalid-feedback d-block"
+                                             style="display: none;"></div>
+                                        {% if password_form.confirm_password.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {{ password_form.confirm_password.errors[0] }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <!-- 提交按钮 -->
+                                <div class="mt-3 d-flex gap-2">
+                                    <button type="submit" class="btn btn-primary flex-grow-1">确认修改</button>
+                                    <button type="button" class="btn btn-outline-secondary"
+                                            onclick="toggleForm('passwordForm')">取消
+                                    </button>
+                                </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 更换邮箱模块 -->
+            <div class="mb-5">
+                <button class="btn btn-outline-info w-100" onclick="toggleForm('emailForm')">
+                    <i class="bi bi-envelope-exclamation me-2"></i>更换邮箱
+                </button>
+                <div id="emailForm" class="card mt-2 collapse">
+                    <div class="card-body">
+                        {% if email_form.errors %}
+                        <div class="alert alert-danger">
+                            {% for field, errors in email_form.errors.items() %}
+                            {% for error in errors %}
+                            <p class="mb-0"><i class="bi bi-exclamation-triangle me-2"></i>{{ error }}</p>
+                            {% endfor %}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        <form method="POST">
+                            {{ email_form.hidden_tag() }}
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label">新邮箱</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                        {{ email_form.new_email(class="form-control") }}
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">当前密码</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                        {{ email_form.password(class="form-control") }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-3 d-flex gap-2">
+                                <button type="submit" class="btn btn-info flex-grow-1">确认更换</button>
+                                <button type="button" class="btn btn-outline-secondary"
+                                        onclick="toggleForm('emailForm')">取消
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 搜索历史模块 -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0"><i class="bi bi-clock-history me-2"></i>最近搜索记录</h4>
+                <button class="btn btn-sm btn-danger" id="clearHistoryBtn"><i class="bi bi-trash"></i> 一键清空</button>
+            </div>
+            {% if search_history %}
+            <div id="history-container" class="list-group"></div>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <button class="btn btn-outline-secondary btn-sm" id="prevPage">上一页</button>
+                <span id="pageInfo" class="text-muted small"></span>
+                <button class="btn btn-outline-secondary btn-sm" id="nextPage">下一页</button>
+            </div>
+            {% else %}
+            <div class="alert alert-secondary mb-0">暂无搜索记录</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+</div>
+{% if search_history %}
+<script>
+    const historyData = {{ search_history | tojson }};
+    let currentPage = 1;
+    const pageSize = 5;
+
+    function renderPage(page) {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+        const items = historyData.slice(start, end);
+        const container = document.getElementById('history-container');
+        container.innerHTML = '';
+
+        items.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'list-group-item d-flex justify-content-between align-items-center';
+            div.innerHTML = `<span>${item.search_content}</span><small class="text-muted">${item.search_time}</small>`;
+            container.appendChild(div);
+        });
+
+        document.getElementById('pageInfo').innerText =
+            `第 ${page} 页 / 共 ${Math.ceil(historyData.length / pageSize)} 页`;
+    }
+
+    document.getElementById('prevPage').addEventListener('click', () => {
+        if (currentPage > 1) {
+            currentPage--;
+            renderPage(currentPage);
+        }
+    });
+
+    document.getElementById('nextPage').addEventListener('click', () => {
+        if (currentPage < Math.ceil(historyData.length / pageSize)) {
+            currentPage++;
+            renderPage(currentPage);
+        }
+    });
+
+    document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+        if (confirm('确定清空所有搜索记录？')) {
+            fetch('/clear_history', { method: 'POST' })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        historyData.length = 0;
+                        currentPage = 1;
+                        renderPage(1);
+                        document.getElementById('pageInfo').innerText = '暂无搜索记录';
+                        document.getElementById('history-container').innerHTML =
+                            '<div class="alert alert-secondary mb-0 w-100">暂无搜索记录</div>';
+                    }
+                });
+        }
+    });
+
+    renderPage(currentPage);
+</script>
+{% endif %}
+<script>
+    function toggleForm(formId) {
+        const form = document.getElementById(formId);
+        form.classList.toggle('show');
+        if (form.classList.contains('show')) {
+            form.scrollIntoView({behavior: 'smooth'});
+        }
+    }
+</script>
+<script>
+    document.getElementById('{{ password_form.new_password.id }}').addEventListener('input', function (e) {
+        const value = e.target.value;
+        const feedback = document.getElementById('password-feedback');
+
+        const hasUpper = /[A-Z]/.test(value);
+        const hasLower = /[a-z]/.test(value);
+        const hasNumber = /\d/.test(value);
+        const validLength = value.length >= 8;
+
+        if (!validLength || !hasUpper || !hasLower || !hasNumber) {
+            feedback.style.display = 'block';
+            feedback.textContent = '密码需包含大小写字母、数字且至少8位';
+        } else {
+            feedback.style.display = 'none';
+        }
+        if (!isValid || newPassword !== confirmPassword) {
+            e.preventDefault();
+            toggleForm('passwordForm', true);  // 强制保持展开
+            return false;
+        }
+    });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const newPasswordInput = document.getElementById('{{ password_form.new_password.id }}');
+        const confirmPasswordInput = document.getElementById('{{ password_form.confirm_password.id }}');
+        const submitButton = document.querySelector('#passwordForm button[type="submit"]');
+        const passwordFeedback = document.getElementById('password-feedback');
+
+        // 实时密码复杂度验证
+        newPasswordInput.addEventListener('input', function (e) {
+            const password = e.target.value;
+            const hasUpper = /[A-Z]/.test(password);
+            const hasLower = /[a-z]/.test(password);
+            const hasNumber = /\d/.test(password);
+            const isLongEnough = password.length >= 8;
+
+            if (!isLongEnough || !hasUpper || !hasLower || !hasNumber) {
+                passwordFeedback.textContent = '密码需包含大小写字母、数字且至少8位';
+                passwordFeedback.style.display = 'block';
+            } else {
+                passwordFeedback.style.display = 'none';
+            }
+        });
+
+        // 提交前拦截验证
+        document.getElementById('passwordForm').addEventListener('submit', function (e) {
+            const newPassword = newPasswordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+
+            // 检查密码复杂度
+            const isValid = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}$/.test(newPassword);
+            if (!isValid) {
+                e.preventDefault();  // 阻止表单提交
+                passwordFeedback.textContent = '密码格式不符合要求';
+                passwordFeedback.style.display = 'block';
+                return false;
+            }
+
+            // 检查两次密码一致性
+            if (newPassword !== confirmPassword) {
+                e.preventDefault();
+                document.getElementById('confirm-feedback').textContent = '两次输入的密码不一致';
+                document.getElementById('confirm-feedback').style.display = 'block';
+                return false;
+            }
+        });
+    });
+</script>
+<script>
+    function toggleForm(formId, forceOpen = false) {
+        const form = document.getElementById(formId);
+        if (forceOpen) {
+            form.classList.add('show');
+        } else {
+            form.classList.toggle('show');
+        }
+        if (form.classList.contains('show')) {
+            form.scrollIntoView({behavior: 'smooth'});
+        }
+    }
+</script>
+<style>
+    .card-header {
+        transition: background-color 0.3s;
+    }
+
+    .list-group-item {
+        transition: transform 0.2s;
+    }
+
+    .list-group-item:hover {
+        transform: translateX(5px);
+        background-color: #f8f9fa;
+    }
+</style>
+{% endblock %}

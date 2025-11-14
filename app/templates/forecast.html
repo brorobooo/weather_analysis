@@ -1,0 +1,77 @@
+<!-- app/templates/forecast.html -->
+{% extends "base.html" %}
+
+{% block title %}天气预报 - 天气分析系统{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h4><i class="wi wi-forecast-io-cloudy"></i> 天气预报</h4>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" name="city" placeholder="输入城市名称" required>
+                    <button class="btn btn-primary" type="submit">查询</button>
+                </div>
+            </form>
+            {% if weather_data %}
+            <h5>当前城市：{{ weather_data['result']['city'] }}</h5>
+            <h6>实时天气信息</h6>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>温度</th>
+                        <th>湿度</th>
+                        <th>天气状况</th>
+                        <th>风向</th>
+                        <th>风力</th>
+                        <th>空气质量指数</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{{ weather_data['result']['realtime']['temperature'] }}℃</td>
+                        <td>{{ weather_data['result']['realtime']['humidity'] }}%</td>
+                        <td>{{ weather_data['result']['realtime']['info'] }}</td>
+                        <td>{{ weather_data['result']['realtime']['direct'] }}</td>
+                        <td>{{ weather_data['result']['realtime']['power'] }}</td>
+                        <td>{{ weather_data['result']['realtime']['aqi'] }}</td>
+                    </tr>
+                </tbody>
+            </table>
+            <h6>未来天气信息</h6>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>日期</th>
+                        <th>天气状况</th>
+                        <th>温度范围</th>
+<!--                        <th>白天天气代码</th>-->
+<!--                        <th>夜间天气代码</th>-->
+                        <th>风向</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for forecast in weather_data['result']['future'] %}
+                    <tr>
+                        <td>{{ forecast['date'] }}</td>
+                        <td>{{ forecast['weather'] }}</td>
+                        <td>{{ forecast['temperature'] }}</td>
+<!--                        <td>{{ forecast['wid']['day'] }}</td>-->
+<!--                        <td>{{ forecast['wid']['night'] }}</td>-->
+                        <td>{{ forecast['direct'] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% elif weather_data is not none %}
+            <div class="alert alert-danger" role="alert">
+                未找到该城市的天气预报信息，请检查输入的城市名称。
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

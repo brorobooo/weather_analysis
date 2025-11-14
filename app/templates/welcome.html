@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- 首屏大图 -->
+<section id="home" class="min-vh-100 d-flex align-items-center justify-content-center"
+         style="background-image: linear-gradient(rgba(0, 123, 255, 0.8), rgba(0, 123, 255, 0.8)), url('https://source.unsplash.com/random/1920x1080');
+                background-size: cover;
+                background-position: center;
+                background-blend-mode: multiply;">
+    <div class="container text-center text-white py-5">
+        <h1 class="display-1 fw-bold mb-4">掌握天气变化 · 预见未来趋势</h1>
+        <p class="lead mb-5">实时气象数据可视化平台，提供精准分析与智能预警</p>
+<a href="{{ url_for('auth.login') if not current_user.is_authenticated else url_for('main.index') }}"
+   class="btn btn-primary btn-lg px-5">
+   立即体验
+</a>
+    </div>
+</section>
+
+<!-- 核心功能 -->
+<section id="features" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5 display-4 fw-bold">核心功能</h2>
+
+        <div class="row g-4">
+            <!-- 天气地图 -->
+<!-- 天气地图 -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow hover-shadow-lg transition">
+                    <div class="card-body text-center">
+            <!-- 全国天气地图 -->
+                        <i class="fa-solid fa-map-marked-alt display-4 text-warning mb-3"></i>
+                        <h3 class="card-title mb-3">全国天气地图</h3>
+                        <p class="card-text text-muted">实时热力图展示温度、湿度、风力分布</p>
+                        <a href="#map" class="btn btn-link">查看详情 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- 数据大屏 -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow hover-shadow-lg transition">
+                    <div class="card-body text-center">
+                        <i class="fa-solid fa-chart-bar display-4 text-primary mb-3"></i>
+                        <h3 class="card-title mb-3">数据可视化大屏</h3>
+                        <p class="card-text text-muted">多维度数据展示与分析</p>
+                        <a href="#dashboard" class="btn btn-link">查看详情 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 历史分析 -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow hover-shadow-lg transition">
+                    <div class="card-body text-center">
+                        <i class="fa-solid fa-history display-4 text-success mb-3"></i>
+                        <h3 class="card-title mb-3">历史天气分析</h3>
+                        <p class="card-text text-muted">历史数据趋势查询与对比</p>
+                        <a class="btn btn-link" href="{{ url_for('main.history_analysis') }} ">查看详情 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 数据大屏 -->
+<section id="dashboard" class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center mb-5 display-4 fw-bold">实时气象数据大屏</h2>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h3 class="h5 mb-4">本周平均气温趋势</h3>
+                        <div class="chart-container" style="height: 300px">
+                            <canvas id="tempChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h3 class="h5 mb-4">全国天气类型分布</h3>
+                        <div class="chart-container" style="height: 300px">
+                            <canvas id="weatherTypeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const tempChart = new Chart('tempChart', {
+    type: 'line',
+    data: {
+        labels: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
+        datasets: [{
+            label: '气温 (°C)',
+            data: [22, 24, 26, 25, 23, 21, 20],
+            borderColor: '#007bff',
+            backgroundColor: 'rgba(0, 123, 255, 0.1)',
+            borderWidth: 2,
+            pointRadius: 5
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+    }
+});
+// ✅ 全国天气类型分布图（环形图）
+const weatherTypeChart = new Chart('weatherTypeChart', {
+    type: 'doughnut',
+    data: {
+        labels: ['晴', '多云', '小雨', '中雨', '大雨', '雷阵雨', '雪'],
+        datasets: [{
+            label: '天气分布',
+            data: [10, 20, 15, 8, 6, 4, 5],  // 随机数据，可替换成后端动态数据
+            backgroundColor: [
+                '#f1c40f', '#95a5a6', '#3498db', '#2980b9',
+                '#34495e', '#9b59b6', '#ecf0f1'
+            ],
+            borderColor: '#fff',
+            borderWidth: 2
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'right',
+                labels: {
+                    color: '#333',
+                    font: { size: 14 }
+                }
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return `${context.label}: ${context.raw} 个城市`;
+                    }
+                }
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

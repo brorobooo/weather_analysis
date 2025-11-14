@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}历史天气分析{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4><i class="bi bi-thermometer-high me-2"></i>历史天气分析</h4>
+        </div>
+        <div class="card-body">
+            <!-- 查询表单 -->
+            <form method="POST" class="mb-4">
+                {{ form.hidden_tag() }}
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        {{ form.city(class="form-control", placeholder="输入城市") }}
+                    </div>
+                    <div class="col-md-2">
+                        {{ form.time_grain(class="form-select", id="time-grain") }}
+                    </div>
+                    <div class="col-md-2">
+                        {{ form.year(class="form-select") }}
+                    </div>
+                    <div class="col-md-2" id="month-field">
+                        {{ form.month(class="form-select") }}
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-search me-1"></i>查询
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            {% if charts %}
+            <!-- 图表展示 -->
+            <div class="row row-cols-1 row-cols-md-2 g-4">
+                <!-- 最高温度 -->
+                <div class="col">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="text-center mb-3">历史最高温度TOP10</h5>
+                            <div class="chart-container">{{ charts.temp_high|safe }}</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 最低温度 -->
+                <div class="col">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="text-center mb-3">历史最低温度TOP10</h5>
+                            <div class="chart-container">{{ charts.temp_low|safe }}</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 天气类型 -->
+                <div class="col">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="text-center mb-3">天气类型分布TOP10</h5>
+                            <div class="chart-container">{{ charts.weather_pie|safe }}</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 风力分布 -->
+                <div class="col">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="text-center mb-3">风力分布TOP10</h5>
+                            <div class="chart-container">{{ charts.wind_ring|safe }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const timeGrain = document.getElementById("time-grain");
+    const monthField = document.getElementById("month-field");
+
+    function toggleMonthField() {
+        if (timeGrain.value === "month") {
+            monthField.style.display = "block";
+        } else {
+            monthField.style.display = "none";
+        }
+    }
+
+    // 初始化
+    toggleMonthField();
+
+    // 监听变更
+    timeGrain.addEventListener("change", toggleMonthField);
+});
+</script>
+{% endblock %}
